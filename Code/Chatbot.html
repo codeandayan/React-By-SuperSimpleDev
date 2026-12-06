@@ -15,7 +15,7 @@
       function ChatInput() {
         return (
           <>
-            <input placeholder="Send a message to Chatbot" size="30" />
+            <input placeholder='Send a message to Chatbot' size='30' />
             <button>Send</button>
           </>
         );
@@ -37,21 +37,52 @@
 
         return (
           <div>
-            {sender === 'robot' && <img src="robot.png" width="50" />}
+            {sender === 'robot' && <img src='robot.png' width='50' />}
             {message}
-            {sender === 'user' && <img src="user.png" width="50" />}
+            {sender === 'user' && <img src='user.png' width='50' />}
           </div>
         );
       }
 
       function App() {
+        const chatMessages = [
+          {
+            message: 'hello Chatbot',
+            sender: 'user',
+          },
+          {
+            message: 'Hello! How can I help you?',
+            sender: 'robot',
+          },
+          {
+            message: "can you get me today's date",
+            sender: 'user',
+          },
+          {
+            message: 'Today is December 5',
+            sender: 'robot',
+          },
+          {
+            message: 'How are you feeling today',
+            sender: 'user',
+          },
+          {
+            message: 'I am feeling really well.',
+            sender: 'robot',
+          },
+        ];
+
         return (
           <>
             <ChatInput />
-            <ChatMessage message="hello Chatbot" sender="user" />
-            <ChatMessage message="Hello! How can I help you?" sender="robot" />
-            <ChatMessage message="can you get me today's date" sender="user" />
-            <ChatMessage message="Today is December 5" sender="robot" />
+            {chatMessages.map((chatMessage) => {
+              return (
+                <ChatMessage
+                  message={chatMessage.message}
+                  sender={chatMessage.sender}
+                />
+              );
+            })}
           </>
         );
       }
