@@ -44,45 +44,50 @@
         );
       }
 
-      function App() {
+      function ChatMessages() {
         const chatMessages = [
           {
             message: 'hello Chatbot',
             sender: 'user',
+            id: 'id1',
           },
           {
             message: 'Hello! How can I help you?',
             sender: 'robot',
+            id: 'id2',
           },
           {
             message: "can you get me today's date",
             sender: 'user',
+            id: 'id3',
           },
           {
             message: 'Today is December 5',
             sender: 'robot',
-          },
-          {
-            message: 'How are you feeling today',
-            sender: 'user',
-          },
-          {
-            message: 'I am feeling really well.',
-            sender: 'robot',
+            id: 'id4',
           },
         ];
 
         return (
           <>
-            <ChatInput />
             {chatMessages.map((chatMessage) => {
               return (
                 <ChatMessage
                   message={chatMessage.message}
                   sender={chatMessage.sender}
+                  key={chatMessage.id}
                 />
               );
             })}
+          </>
+        );
+      }
+
+      function App() {
+        return (
+          <>
+            <ChatInput />
+            <ChatMessages />
           </>
         );
       }
